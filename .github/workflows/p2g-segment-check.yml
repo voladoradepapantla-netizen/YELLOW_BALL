@@ -1,0 +1,56 @@
+name: P2G segment candidate checker
+
+on:
+  workflow_dispatch:
+    inputs:
+      segment:
+        description: Segment number from the author's published scheme
+        type: choice
+        required: true
+        options:
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+      left_answer:
+        description: Candidate for the left clue in this segment
+        type: string
+        required: true
+      right_answer:
+        description: Candidate for the right clue in this segment
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check one public clue pair
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out Yellow Beacon
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check out the audited puzzle oracle at a fixed commit
+        uses: actions/checkout@v4
+        with:
+          repository: floflo777/open-crypto-puzzles
+          ref: 4a9e80e7d9e02464fc7b3cf4584b3000cf69b52d
+          path: external/open-crypto-puzzles
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install AES dependency
+        run: python -m pip install --disable-pip-version-check pycryptodome==3.23.0
+      - name: Run redacted segment check
+        run: python scripts/p2g-segment-check.py
+        env:
+          SEGMENT: ${{ inputs.segment }}
+          LEFT_ANSWER: ${{ inputs.left_answer }}
+          RIGHT_ANSWER: ${{ inputs.right_answer }}
+          ORACLE_PATH: external/open-crypto-puzzles/2-mid-prizes/path-to-greatness-treasure-hunt-3ltc/tools/oracle.py
