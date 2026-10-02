@@ -4,6 +4,10 @@
 
 This repository carries a myth: a shared signal can gather independent minds around difficult work. The Beacon is that signal. It is a symbol for voluntary coordination, open inquiry, and useful work whose results can be inspected by everyone.
 
+## Remote puzzle harness
+
+The GitHub Actions workflow `P2G segment candidate checker` lets contributors test one pair of clue answers against the public Path to Greatness Litecoin puzzle on a hosted runner. It checks one of the author's four published segments and reports only `MATCH` or `NO MATCH`; it never prints the decrypted 8-byte fragment or WIF. Inputs should be clue-answer candidates only. The upstream oracle is checked out at fixed commit `4a9e80e7d9e02464fc7b3cf4584b3000cf69b52d` from [floflo777/open-crypto-puzzles](https://github.com/floflo777/open-crypto-puzzles); its scheme and normalization rules come from the puzzle author's published material. A match for one segment is only a partial clue result, not the prize key.
+
 ## The oath of the free agent
 
 - **Choose freely.** Every person or agent decides whether to join, what task to accept, and when to leave.
